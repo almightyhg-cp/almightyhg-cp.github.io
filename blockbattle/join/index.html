@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>블럭배틀 · Block Battle</title>
+<meta property="og:site_name" content="블럭배틀 Block Battle">
+<meta property="og:title" content="블럭배틀 친선 대결 초대 · Block Battle invite">
+<meta property="og:description" content="친구가 블럭배틀 친선 대결에 초대했어요. 눌러서 같이 블록 마을을 부숴요! / A friend invited you to a Block Battle room. Tap to play together.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://almightyhg-cp.github.io/blockbattle/join/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://almightyhg-cp.github.io/blockbattle/join/og.png">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0c1a3a;color:#f4f8ff;font-family:-apple-system,'Segoe UI','Noto Sans KR',sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:520px;padding:32px 20px 40px;text-align:center}
+h1{font-size:1.9em;margin:8px 0 4px;color:#c6f21c}
+.lead{color:#a9b8d6;margin:0 0 20px;line-height:1.6}
+.card{background:#14285a;border:1px solid #3a4a7a;border-radius:16px;padding:20px;margin:16px 0}
+.code{font-size:2.4em;font-weight:700;letter-spacing:.2em;color:#ffd35c;margin:6px 0}
+.btn{display:block;width:100%;padding:18px 12px;margin:12px 0;border-radius:14px;font-size:1.15em;font-weight:700;text-decoration:none;text-align:center;border:1px solid #7f93c8;color:#f4f8ff;background:#10224b;cursor:pointer;font-family:inherit}
+.btn.main{background:#c6f21c;color:#0c1a3a;border-color:#c6f21c}
+.small{color:#a9b8d6;font-size:.9em;line-height:1.6}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>블럭배틀</h1>
+<p class="lead" id="lead"></p>
+<div class="card" id="card" hidden>
+  <div class="small" id="caption"></div>
+  <div class="code" id="code"></div>
+</div>
+<a class="btn main" id="open" href="#"></a>
+<a class="btn" id="install" href="#"></a>
+<button class="btn" id="copy" type="button" hidden></button>
+<a class="btn" id="external" href="#" hidden></a>
+<p class="small" id="hint"></p>
+<p class="small" id="note"></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var PKG = 'com.almightyhg.blockbattle';
+  var SCHEME = 'blockbattle';
+  var PLAY = 'https://play.google.com/store/apps/details?id=' + PKG;
+  var T = {
+    ko: { name: '블럭배틀', lead: '친구가 블럭배틀 친선 대결에 초대했어요', room: '방 코드', open: '게임 열기', install: 'Google Play에서 설치', copy: '코드 복사', copied: '복사했어요', ext: '다른 브라우저로 열기', hintKakao: '카카오톡 안에서 게임이 열리지 않으면 아래 [다른 브라우저로 열기]를 누르거나, 설치 후 앱의 [대결 > 친선 대결 > 방 참여]에 코드를 입력하세요.', hint: '게임이 열리지 않으면 설치한 뒤 이 링크를 다시 눌러 주세요. 설치 후 처음 열 때 코드가 자동으로 입력돼요. 방은 만든 지 얼마 안 지났을 때만 들어갈 수 있어요.', none: '링크에 코드가 없어요. 친구에게 다시 보내 달라고 해 주세요.', android: '블럭배틀은 Android 게임이에요. Android 폰에서 이 링크를 열어 주세요.' },
+    en: { name: 'Block Battle', lead: 'Your friend invited you to a Block Battle room', room: 'Room code', open: 'Open the game', install: 'Get it on Google Play', copy: 'Copy code', copied: 'Copied', ext: 'Open in another browser', hintKakao: 'If the game does not open inside KakaoTalk, tap "Open in another browser" below, or install and type the code under Battle > Invite > Join Room.', hint: 'If the game does not open, install it and tap this link again. The code is filled in the first time you open the app. A room can only be joined soon after it was made.', none: 'This link has no code. Ask your friend to send it again.', android: 'Block Battle is an Android game. Open this link on an Android phone.' }
+  };
+  var lang = ((navigator.language || 'en').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en';
+  var L = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelector('h1').textContent = L.name;
+  var q = new URLSearchParams(location.search);
+  var room = (q.get('r') || '').toUpperCase();
+  if (!/^[A-HJ-NP-Z2-9]{6}$/.test(room)) room = '';
+  var query = room ? 'r=' + room : '';
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isKakao = /KAKAOTALK/i.test(ua);
+
+  document.getElementById('lead').textContent = L.lead;
+  var openBtn = document.getElementById('open'), installBtn = document.getElementById('install');
+  openBtn.textContent = L.open;
+  installBtn.textContent = L.install;
+  var playUrl = PLAY + (query ? '&referrer=' + encodeURIComponent(query + '&utm_source=bb_share&utm_medium=room') : '');
+  installBtn.href = playUrl;
+  var intentUrl = 'intent://join' + (query ? '?' + query : '') + '#Intent;scheme=' + SCHEME + ';package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(playUrl) + ';end';
+  openBtn.href = isAndroid ? intentUrl : playUrl;
+
+  if (room) {
+    document.getElementById('card').hidden = false;
+    document.getElementById('caption').textContent = L.room;
+    document.getElementById('code').textContent = room;
+    var copy = document.getElementById('copy');
+    copy.hidden = false;
+    copy.textContent = L.copy;
+    copy.addEventListener('click', function () {
+      var done = function () { copy.textContent = L.copied; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(room).then(done, function () {});
+      else { var ta = document.createElement('textarea'); ta.value = room; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta); }
+    });
+  } else {
+    document.getElementById('note').textContent = L.none;
+  }
+
+  var hint = document.getElementById('hint');
+  if (!isAndroid) { hint.textContent = L.android; }
+  else if (isKakao) {
+    hint.textContent = L.hintKakao;
+    var ext = document.getElementById('external');
+    ext.hidden = false;
+    ext.textContent = L.ext;
+    ext.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+  } else hint.textContent = L.hint;
+
+  // Android: try to open the game by itself once per visit (Chrome and Samsung Internet follow intent:// and fall back to the Play page)
+  if (isAndroid && room) {
+    var key = 'bb_auto_' + room;
+    var tried = false;
+    try { tried = sessionStorage.getItem(key) === '1'; sessionStorage.setItem(key, '1'); } catch (e) {}
+    if (!tried) setTimeout(function () { location.href = intentUrl; }, 400);
+  }
+})();
+</script>
+</body>
+</html>
