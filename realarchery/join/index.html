@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>REAL ARCHERY</title>
+<meta property="og:site_name" content="REAL ARCHERY 리얼 양궁">
+<meta property="og:title" content="양궁 대결 초대 · REAL ARCHERY invite">
+<meta property="og:description" content="친구가 REAL ARCHERY 양궁 1:1 대결에 초대했어요. 눌러서 같이 쏴요! / A friend invited you to an archery duel in REAL ARCHERY. Tap to play together.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://almightyhg-cp.github.io/realarchery/join/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://almightyhg-cp.github.io/realarchery/join/og.png">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0e1822;color:#f6f8fb;font-family:-apple-system,'Segoe UI','Noto Sans KR',sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:520px;padding:32px 20px 40px;text-align:center}
+h1{font-size:1.9em;letter-spacing:.06em;margin:8px 0 4px;color:#f2b84b}
+.lead{color:#aebbc9;margin:0 0 20px;line-height:1.6}
+.card{background:#16283a;border:1px solid #3a4658;border-radius:16px;padding:20px;margin:16px 0}
+.code{font-size:2.4em;font-weight:700;letter-spacing:.2em;color:#f2b84b;margin:6px 0}
+.btn{display:block;width:100%;padding:18px 12px;margin:12px 0;border-radius:14px;font-size:1.15em;font-weight:700;text-decoration:none;text-align:center;border:1px solid #7da4c6;color:#f6f8fb;background:#10202f;cursor:pointer;font-family:inherit}
+.btn.main{background:#f2b84b;color:#0e1822;border-color:#f2b84b}
+.small{color:#aebbc9;font-size:.9em;line-height:1.6}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>REAL ARCHERY</h1>
+<p class="lead" id="lead"></p>
+<div class="card" id="card" hidden>
+  <div class="small" id="caption"></div>
+  <div class="code" id="code"></div>
+</div>
+<a class="btn main" id="open" href="#"></a>
+<a class="btn" id="install" href="#"></a>
+<button class="btn" id="copy" type="button" hidden></button>
+<a class="btn" id="external" href="#" hidden></a>
+<p class="small" id="hint"></p>
+<p class="small" id="note"></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var PKG = 'com.almightyhg.realarchery';
+  var SCHEME = 'realarchery';
+  var PLAY = 'https://play.google.com/store/apps/details?id=' + PKG;
+  var T = {
+    ko: { lead: '친구가 REAL ARCHERY 양궁 대결에 초대했어요', room: '방 코드', open: '게임 열기', install: 'Google Play에서 설치', copy: '코드 복사', copied: '복사했어요', ext: '다른 브라우저로 열기', hintKakao: '카카오톡 안에서 게임이 열리지 않으면 아래 [다른 브라우저로 열기]를 누르거나, 설치 후 앱의 [온라인 대전 → 코드로 참가]에 코드를 입력하세요.', hint: '게임이 열리지 않으면 설치한 뒤 이 링크를 다시 눌러 주세요. 설치 후 처음 열 때 코드가 자동으로 입력돼요. 참가는 직접 눌러요.', none: '링크에 코드가 없어요. 친구에게 다시 보내 달라고 해 주세요.', android: 'REAL ARCHERY는 Android 게임이에요. Android 폰에서 이 링크를 열어 주세요.' },
+    en: { lead: 'Your friend invited you to an archery duel in REAL ARCHERY', room: 'Room code', open: 'Open the game', install: 'Get it on Google Play', copy: 'Copy code', copied: 'Copied', ext: 'Open in another browser', hintKakao: 'If the game does not open inside KakaoTalk, tap "Open in another browser" below, or install and type the code under Online match > Join with a code.', hint: 'If the game does not open, install it and tap this link again. The code is filled in the first time you open the app. You press Join yourself.', none: 'This link has no code. Ask your friend to send it again.', android: 'REAL ARCHERY is an Android game. Open this link on an Android phone.' },
+    ja: { lead: '友だちが REAL ARCHERY のアーチェリー対戦に招待しました', room: 'ルームコード', open: 'ゲームを開く', install: 'Google Playでインストール', copy: 'コードをコピー', copied: 'コピーしました', ext: '別のブラウザで開く', hintKakao: 'KakaoTalk内でゲームが開かないときは、下の「別のブラウザで開く」を押すか、インストール後にアプリの「オンライン対戦」→「コードで参加」でコードを入力してください。', hint: '開かないときはインストールしてからもう一度このリンクを押してください。インストール後の初回起動でコードが自動入力されます。参加は自分で押します。', none: 'リンクにコードがありません。友だちにもう一度送ってもらってください。', android: 'REAL ARCHERY は Android のゲームです。Android スマホでこのリンクを開いてください。' },
+    'zh-TW': { lead: '朋友邀請你一起玩 REAL ARCHERY 射箭對戰', room: '房間代碼', open: '開啟遊戲', install: '在 Google Play 安裝', copy: '複製代碼', copied: '已複製', ext: '用其他瀏覽器開啟', hintKakao: '如果在 KakaoTalk 內無法開啟遊戲，請按下方「用其他瀏覽器開啟」，或安裝後在應用程式的「線上對戰」→「以邀請碼加入」輸入代碼。', hint: '如果無法開啟，請先安裝再點一次這個連結。安裝後第一次開啟時會自動填入代碼，加入需要自己按。', none: '連結中沒有代碼，請朋友再傳一次。', android: 'REAL ARCHERY 是 Android 遊戲，請用 Android 手機開啟此連結。' },
+    es: { lead: 'Tu amigo te invita a un duelo de tiro con arco en REAL ARCHERY', room: 'Código de sala', open: 'Abrir el juego', install: 'Descargar en Google Play', copy: 'Copiar código', copied: 'Copiado', ext: 'Abrir en otro navegador', hintKakao: 'Si el juego no se abre dentro de KakaoTalk, toca «Abrir en otro navegador» o instala y escribe el código en «Partida en línea» > «Unirse con código».', hint: 'Si no se abre, instálalo y toca de nuevo este enlace. El código se rellena la primera vez que abres la app. Tú pulsas Unirse.', none: 'El enlace no tiene código. Pide a tu amigo que lo envíe otra vez.', android: 'REAL ARCHERY es un juego de Android. Abre este enlace en un teléfono Android.' },
+    'pt-BR': { lead: 'Seu amigo convidou você para um duelo de arco e flecha no REAL ARCHERY', room: 'Código da sala', open: 'Abrir o jogo', install: 'Baixar no Google Play', copy: 'Copiar código', copied: 'Copiado', ext: 'Abrir em outro navegador', hintKakao: 'Se o jogo não abrir dentro do KakaoTalk, toque em «Abrir em outro navegador» ou instale e digite o código em «Partida online» > «Entrar com código».', hint: 'Se não abrir, instale e toque neste link de novo. O código é preenchido na primeira vez que você abre o app. Você toca em Entrar.', none: 'O link não tem código. Peça ao seu amigo para enviar de novo.', android: 'REAL ARCHERY é um jogo para Android. Abra este link em um celular Android.' },
+    de: { lead: 'Dein Freund lädt dich zu einem Bogenschieß-Duell in REAL ARCHERY ein', room: 'Raumcode', open: 'Spiel öffnen', install: 'Bei Google Play laden', copy: 'Code kopieren', copied: 'Kopiert', ext: 'In anderem Browser öffnen', hintKakao: 'Wenn sich das Spiel in KakaoTalk nicht öffnet, tippe unten auf „In anderem Browser öffnen“ oder installiere es und gib den Code unter „Online-Match“ > „Mit Code beitreten“ ein.', hint: 'Wenn es sich nicht öffnet, installiere das Spiel und tippe den Link erneut an. Der Code wird beim ersten Start der App eingetragen. Das Beitreten tippst du selbst.', none: 'In diesem Link ist kein Code. Bitte deinen Freund, ihn erneut zu senden.', android: 'REAL ARCHERY ist ein Android-Spiel. Öffne diesen Link auf einem Android-Handy.' },
+    fr: { lead: 'Ton ami t\'invite à un duel de tir à l\'arc dans REAL ARCHERY', room: 'Code du salon', open: 'Ouvrir le jeu', install: 'Installer sur Google Play', copy: 'Copier le code', copied: 'Copié', ext: 'Ouvrir dans un autre navigateur', hintKakao: 'Si le jeu ne s\'ouvre pas dans KakaoTalk, touche « Ouvrir dans un autre navigateur », ou installe-le et saisis le code dans « Match en ligne » > « Rejoindre avec un code ».', hint: 'S\'il ne s\'ouvre pas, installe-le puis touche de nouveau ce lien. Le code est saisi au premier lancement de l\'appli. Tu appuies toi-même sur Rejoindre.', none: 'Ce lien ne contient pas de code. Demande à ton ami de le renvoyer.', android: 'REAL ARCHERY est un jeu Android. Ouvre ce lien sur un téléphone Android.' }
+  };
+  function pickLang() {
+    var l = (navigator.language || 'en').toLowerCase();
+    if (l.indexOf('ko') === 0) return 'ko';
+    if (l.indexOf('ja') === 0) return 'ja';
+    if (l.indexOf('zh') === 0) return 'zh-TW';
+    if (l.indexOf('es') === 0) return 'es';
+    if (l.indexOf('pt') === 0) return 'pt-BR';
+    if (l.indexOf('de') === 0) return 'de';
+    if (l.indexOf('fr') === 0) return 'fr';
+    return 'en';
+  }
+  var lang = pickLang();
+  var L = T[lang];
+  document.documentElement.lang = lang;
+  var q = new URLSearchParams(location.search);
+  var room = (q.get('r') || '').toUpperCase();
+  if (!/^[A-HJ-NP-Z2-9]{6}$/.test(room)) room = '';
+  var query = room ? 'r=' + room : '';
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isKakao = /KAKAOTALK/i.test(ua);
+
+  document.getElementById('lead').textContent = L.lead;
+  var openBtn = document.getElementById('open'), installBtn = document.getElementById('install');
+  openBtn.textContent = L.open;
+  installBtn.textContent = L.install;
+  var playUrl = PLAY + (query ? '&referrer=' + encodeURIComponent(query + '&utm_source=ra_share&utm_medium=room') : '');
+  installBtn.href = playUrl;
+  var intentUrl = 'intent://join' + (query ? '?' + query : '') + '#Intent;scheme=' + SCHEME + ';package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(playUrl) + ';end';
+  openBtn.href = isAndroid ? intentUrl : playUrl;
+
+  if (room) {
+    document.getElementById('card').hidden = false;
+    document.getElementById('caption').textContent = L.room;
+    document.getElementById('code').textContent = room;
+    var copy = document.getElementById('copy');
+    copy.hidden = false;
+    copy.textContent = L.copy;
+    copy.addEventListener('click', function () {
+      var done = function () { copy.textContent = L.copied; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(room).then(done, function () {});
+      else { var ta = document.createElement('textarea'); ta.value = room; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta); }
+    });
+  } else {
+    document.getElementById('note').textContent = L.none;
+  }
+
+  var hint = document.getElementById('hint');
+  if (!isAndroid) { hint.textContent = L.android; }
+  else if (isKakao) {
+    hint.textContent = L.hintKakao;
+    var ext = document.getElementById('external');
+    ext.hidden = false;
+    ext.textContent = L.ext;
+    ext.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+  } else hint.textContent = L.hint;
+
+  // Android: try to open the game by itself once per visit (Chrome and Samsung Internet follow intent:// and fall back to the Play page)
+  if (isAndroid && room) {
+    var key = 'ra_auto_' + room;
+    var tried = false;
+    try { tried = sessionStorage.getItem(key) === '1'; sessionStorage.setItem(key, '1'); } catch (e) {}
+    if (!tried) setTimeout(function () { location.href = intentUrl; }, 400);
+  }
+})();
+</script>
+</body>
+</html>
