@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.almightyhg.neonbowl",
+      "sha256_cert_fingerprints": ["87:69:DC:C9:A2:3C:6B:EE:4A:30:36:56:63:CE:71:63:C6:8D:66:AD:AB:4B:A4:A9:40:12:F6:A3:CF:BC:17:6C"]
+    }
+  }
+]
