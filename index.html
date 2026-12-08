@@ -1,556 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-site-verification" content="0dP-JkWqmiUTMyneW0KWfJ4dYdjx3c-xhJFh0hFdKH4" />
-  <!-- VERIFICATION_META_TAG_HERE -->
-  <title>SmartDaisso | Mobile App Studio</title>
-  <meta name="description" content="SmartDaisso is a one-person mobile app studio building alarm, learning, sleep, journaling and safety apps. Sixteen apps live on Google Play, built to run on the device without servers." />
-  <meta name="theme-color" content="#0B0F14" />
-  <link rel="canonical" href="https://almightyhg-cp.github.io/" />
-  <link rel="alternate" hreflang="en" href="https://almightyhg-cp.github.io/" />
-  <link rel="alternate" hreflang="ko" href="https://almightyhg-cp.github.io/ko.html" />
-  <link rel="alternate" hreflang="x-default" href="https://almightyhg-cp.github.io/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="SmartDaisso" />
-  <meta property="og:title" content="SmartDaisso | Mobile App Studio" />
-  <meta property="og:description" content="Apps people actually use, every day. 16 apps on Google Play · 5 in preparation or development." />
-  <meta property="og:url" content="https://almightyhg-cp.github.io/" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="ko_KR" />
-  <meta name="twitter:card" content="summary" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B0F14'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='%23FFD166' font-family='sans-serif' font-weight='700'%3E%EC%8A%A4%3C/text%3E%3C/svg%3E" />
-  <style>
-    /* ── Design tokens ─────────────────────────────────────────────
-       Dark editorial. Three colours only (ink · amber · mint) — if every card
-       had its own colour the list would read as a swatch book, not a list. */
-    :root {
-      --ink:        #0B0F14;   /* background */
-      --ink-2:      #121820;   /* card */
-      --ink-3:      #1B2430;   /* border */
-      --paper:      #EEF2F6;   /* body text */
-      --paper-dim:  #93A2B4;   /* secondary text (contrast 4.9:1+) */
-      --amber:      #FFD166;   /* accent 1 */
-      --mint:       #7EE0C0;   /* accent 2 */
-      --radius:     18px;
-      --maxw:       1080px;
-      --ease:       cubic-bezier(.2,.7,.3,1);
-    }
-
-    * { margin:0; padding:0; box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body {
-      background:var(--ink);
-      color:var(--paper);
-      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Inter","Helvetica Neue","Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
-      line-height:1.7;
-      -webkit-font-smoothing:antialiased;
-      overflow-x:hidden;
-    }
-    a { color:inherit; }
-    ::selection { background:var(--amber); color:var(--ink); }
-    :focus-visible { outline:2px solid var(--amber); outline-offset:3px; border-radius:6px; }
-
-    .wrap { width:100%; max-width:var(--maxw); margin:0 auto; padding:0 24px; }
-
-    /* ── Top bar ───────────────────────────────────────────────── */
-    .nav {
-      position:sticky; top:0; z-index:20;
-      backdrop-filter:saturate(140%) blur(12px);
-      background:rgba(11,15,20,.72);
-      border-bottom:1px solid var(--ink-3);
-    }
-    .nav .wrap { display:flex; align-items:center; gap:20px; height:60px; }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.02em; text-decoration:none; }
-    .brand .mark {
-      width:28px; height:28px; border-radius:9px; flex-shrink:0;
-      background:linear-gradient(135deg,var(--amber),#F79E5C);
-      color:var(--ink); font-size:15px; font-weight:900;
-      display:flex; align-items:center; justify-content:center;
-    }
-    .nav nav { margin-left:auto; display:flex; gap:22px; font-size:14px; color:var(--paper-dim); align-items:center; }
-    .nav nav a { text-decoration:none; transition:color .18s var(--ease); }
-    .nav nav a:hover { color:var(--paper); }
-    .nav nav a.lang {
-      color:var(--paper); border:1px solid var(--ink-3); border-radius:999px; padding:5px 12px;
-      font-weight:700; transition:border-color .18s var(--ease), background .18s var(--ease);
-    }
-    .nav nav a.lang:hover { border-color:var(--amber); background:rgba(255,209,102,.08); }
-    @media (max-width:640px) { .nav nav { gap:16px; font-size:13px; } .nav nav .hide-sm { display:none; } .nav nav a.lang { padding:4px 10px; } }
-
-    /* ── Hero ──────────────────────────────────────────────────── */
-    .hero { position:relative; padding:96px 0 72px; overflow:hidden; }
-    .hero::before {
-      /* Aurora glow — one layer only. Stacking more kills text contrast. */
-      content:""; position:absolute; inset:-30% -10% auto -10%; height:520px;
-      background:
-        radial-gradient(46% 60% at 20% 30%, rgba(255,209,102,.20), transparent 70%),
-        radial-gradient(40% 55% at 78% 20%, rgba(126,224,192,.16), transparent 70%);
-      filter:blur(10px); pointer-events:none;
-    }
-    .hero .wrap { position:relative; }
-    .eyebrow {
-      display:inline-flex; align-items:center; gap:8px;
-      font-size:13px; font-weight:600; letter-spacing:.02em; color:var(--amber);
-      border:1px solid rgba(255,209,102,.28); border-radius:999px; padding:6px 14px;
-      background:rgba(255,209,102,.06);
-    }
-    .dot { width:6px; height:6px; border-radius:50%; background:var(--mint); }
-    h1 {
-      margin-top:22px;
-      font-size:clamp(38px, 7.4vw, 68px); line-height:1.12; font-weight:800; letter-spacing:-.035em;
-    }
-    h1 .accent { color:var(--amber); }
-    .hero p.lead {
-      margin-top:22px; max-width:60ch; font-size:clamp(16px,2.2vw,19px); color:var(--paper-dim);
-    }
-    .cta-row { margin-top:34px; display:flex; flex-wrap:wrap; gap:12px; }
-    .btn {
-      display:inline-flex; align-items:center; gap:8px;
-      padding:13px 22px; border-radius:999px; font-size:15px; font-weight:700; text-decoration:none;
-      border:1px solid transparent; transition:transform .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease);
-    }
-    .btn-primary { background:var(--amber); color:var(--ink); }
-    .btn-primary:hover { transform:translateY(-2px); background:#FFDC8A; }
-    .btn-ghost { border-color:var(--ink-3); color:var(--paper); }
-    .btn-ghost:hover { transform:translateY(-2px); border-color:var(--paper-dim); }
-
-    .stats { margin-top:56px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-    .stat { border:1px solid var(--ink-3); border-radius:var(--radius); padding:20px 22px; background:var(--ink-2); }
-    .stat b { display:block; font-size:clamp(26px,4.4vw,34px); font-weight:800; letter-spacing:-.03em; }
-    .stat span { font-size:13px; color:var(--paper-dim); }
-    @media (max-width:640px) { .stats { grid-template-columns:1fr; } .hero { padding:64px 0 48px; } }
-
-    /* ── Sections ──────────────────────────────────────────────── */
-    section.block { padding:72px 0; border-top:1px solid var(--ink-3); }
-    .sec-head { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:30px; }
-    .sec-head h2 { font-size:clamp(24px,3.6vw,32px); font-weight:800; letter-spacing:-.03em; }
-    .sec-head .note { font-size:14px; color:var(--paper-dim); }
-
-    /* ── App cards ─────────────────────────────────────────────── */
-    .group-label {
-      display:flex; align-items:center; gap:10px;
-      font-size:13px; font-weight:700; color:var(--paper-dim); letter-spacing:.04em; text-transform:uppercase;
-      margin:34px 0 14px;
-    }
-    .group-label:first-of-type { margin-top:0; }
-    .group-label::after { content:""; flex:1; height:1px; background:var(--ink-3); }
-
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
-    .card {
-      position:relative; display:flex; flex-direction:column; gap:12px;
-      background:var(--ink-2); border:1px solid var(--ink-3); border-radius:var(--radius);
-      padding:22px; text-decoration:none; color:inherit;
-      transition:transform .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
-    }
-    a.card:hover { transform:translateY(-3px); border-color:rgba(255,209,102,.42); background:#161E28; }
-    .card .top { display:flex; align-items:center; gap:12px; }
-    .card .ico {
-      width:44px; height:44px; flex-shrink:0; border-radius:13px; font-size:22px;
-      display:flex; align-items:center; justify-content:center;
-      background:rgba(255,255,255,.05); border:1px solid var(--ink-3);
-    }
-    .card .name { font-size:16px; font-weight:700; letter-spacing:-.02em; }
-    .card .en { font-size:12px; color:var(--paper-dim); }
-    .card .desc { font-size:14px; color:var(--paper-dim); }
-    .card .foot { margin-top:auto; padding-top:6px; }
-    .chip {
-      display:inline-flex; align-items:center; gap:6px;
-      font-size:12px; font-weight:700; border-radius:999px; padding:5px 12px;
-    }
-    .chip-store { color:var(--ink); background:var(--amber); }
-    .chip-review { color:var(--mint); background:rgba(126,224,192,.12); border:1px solid rgba(126,224,192,.3); }
-    .chip-soon { color:var(--paper-dim); background:rgba(255,255,255,.05); border:1px solid var(--ink-3); }
-
-    /* ── Principles ────────────────────────────────────────────── */
-    .rules { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
-    .rule { border:1px solid var(--ink-3); border-radius:var(--radius); padding:22px; background:var(--ink-2); }
-    .rule h3 { font-size:16px; font-weight:700; margin-bottom:8px; letter-spacing:-.02em; }
-    .rule h3 em { font-style:normal; color:var(--mint); }
-    .rule p { font-size:14px; color:var(--paper-dim); }
-
-    /* ── Contact ───────────────────────────────────────────────── */
-    .contact {
-      border:1px solid var(--ink-3); border-radius:24px; padding:36px;
-      background:linear-gradient(135deg, rgba(255,209,102,.07), rgba(126,224,192,.05));
-    }
-    .contact h2 { font-size:clamp(22px,3.4vw,30px); font-weight:800; letter-spacing:-.03em; }
-    .contact p { margin-top:10px; color:var(--paper-dim); font-size:15px; }
-    .contact .rows { margin-top:24px; display:grid; gap:10px; font-size:15px; }
-    .contact .rows div { display:flex; gap:14px; flex-wrap:wrap; }
-    .contact .rows dt, .contact .rows .k { width:96px; flex-shrink:0; color:var(--paper-dim); font-size:14px; }
-    .contact a { color:var(--amber); text-decoration:none; border-bottom:1px solid rgba(255,209,102,.4); }
-    .contact a:hover { border-bottom-color:var(--amber); }
-
-    footer { border-top:1px solid var(--ink-3); padding:34px 0 56px; }
-    footer .links { display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13px; color:var(--paper-dim); }
-    footer .links a { text-decoration:none; }
-    footer .links a:hover { color:var(--paper); }
-    footer .copy { margin-top:18px; font-size:13px; color:#61707F; }
-
-    /* Scroll reveal — respect users who asked for reduced motion */
-    .reveal { opacity:0; transform:translateY(14px); transition:opacity .5s var(--ease), transform .5s var(--ease); }
-    .reveal.in { opacity:1; transform:none; }
-    @media (prefers-reduced-motion:reduce) {
-      html { scroll-behavior:auto; }
-      .reveal { opacity:1; transform:none; transition:none; }
-      .btn:hover, a.card:hover { transform:none; }
-    }
-  </style>
-</head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="0dP-JkWqmiUTMyneW0KWfJ4dYdjx3c-xhJFh0hFdKH4"><title>SmartDaisso | Android Apps &amp; Games Studio</title><meta name="description" content="Explore Android apps and games from SmartDaisso, including Wake Mission, Scan Voca, Sleep Note, NEON BOWL, Block Battle and REAL ARCHERY."><link rel="canonical" href="https://almightyhg-cp.github.io/"><link rel="alternate" hreflang="ko" href="https://almightyhg-cp.github.io/ko.html"><link rel="alternate" hreflang="en" href="https://almightyhg-cp.github.io/"><link rel="alternate" hreflang="x-default" href="https://almightyhg-cp.github.io/"><meta property="og:type" content="website"><meta property="og:site_name" content="SmartDaisso"><meta property="og:title" content="SmartDaisso | Android Apps &amp; Games Studio"><meta property="og:description" content="Explore Android apps and games from SmartDaisso, including Wake Mission, Scan Voca, Sleep Note, NEON BOWL, Block Battle and REAL ARCHERY."><meta property="og:url" content="https://almightyhg-cp.github.io/"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#FAF8F2"><link rel="stylesheet" href="/assets/home/site.css"><script src="/assets/home/site.js" defer></script></head>
 <body>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top"><span class="mark">스</span> SmartDaisso</a>
-    <nav>
-      <a href="#apps">Apps</a>
-      <a href="#how" class="hide-sm">How we build</a>
-      <a href="#contact">Contact</a>
-      <a class="lang" href="/ko.html" hreflang="ko" lang="ko" title="한국어 페이지">한국어</a>
-    </nav>
-  </div>
-</header>
-
+<header class="header"><div class="wrap nav"><a class="brand" href="/" target="_blank" rel="noopener noreferrer"><span class="brandmark" aria-hidden="true"></span>SmartDaisso</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span><span></span></button><nav class="navlinks" id="main-nav" aria-label="Main navigation"><a href="/#apps" data-nav-filter="all" target="_blank" rel="noopener noreferrer">Apps</a><a href="/?filter=game#apps" data-nav-filter="game" target="_blank" rel="noopener noreferrer">Games</a><a href="/#how" target="_blank" rel="noopener noreferrer">Studio</a><div class="languages"><a href="/ko.html" lang="ko"  target="_blank" rel="noopener noreferrer">KO</a><span> / </span><a href="/" lang="en" aria-current="page" target="_blank" rel="noopener noreferrer">EN</a></div></nav></div></header>
 <main id="top">
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="wrap">
-      <span class="eyebrow"><span class="dot"></span> Mobile App Studio · Seoul</span>
-      <h1>Apps people <span class="accent">actually use</span>,<br />every single day.</h1>
-      <p class="lead">
-        SmartDaisso is a mobile app studio that designs, builds and ships Android · Flutter apps end to end.
-        An alarm that gets you out of bed, a vocabulary book built with your camera, the sounds you fall asleep to —
-        we make the apps that get opened once a day.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#apps">Browse the apps</a>
-        <a class="btn btn-ghost" href="#contact">Get in touch</a>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><b>16</b><span>Apps live on Google Play</span></div>
-        <div class="stat"><b>5</b><span>In development</span></div>
-        <div class="stat"><b>19</b><span>Languages supported (Daebak)</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Apps -->
-  <section class="block" id="apps">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>Our apps</h2>
-        <span class="note">Tap a card to open it on Google Play</span>
-      </div>
-
-      <div class="group-label">Live on Google Play</div>
-      <div class="grid">
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.wake_up" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">⏰</div>
-            <div><div class="name">Wake Mission</div><div class="en" lang="ko">기상미션</div></div>
-          </div>
-          <p class="desc">An alarm that only stops once you clear a mini-game mission. No more switching it off and drifting back to sleep.</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.scan_voca" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">📚</div>
-            <div><div class="name">Scan Voca</div><div class="en" lang="ko">비춰보카</div></div>
-          </div>
-          <p class="desc">Point your camera at a word and it lands in your own vocabulary book. Recognition runs entirely on the device.</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.sleepwave" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">🌙</div>
-            <div><div class="name">Sleep Note</div><div class="en" lang="ko">꿀잠노트</div></div>
-          </div>
-          <p class="desc">Fall asleep to white noise and wake up to a sleep report. Snoring and sleep talk are labelled on your phone, not in the cloud.</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.okenglish" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">✏️</div>
-            <div><div class="name">Mistakes Welcome</div><div class="en" lang="ko">틀려도영어</div></div>
-          </div>
-          <p class="desc">An AI-corrected English diary without the red pen. It points out what you wrote well before what went wrong.</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.findtofu" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">🧩</div>
-            <div><div class="name">Find the Tofu</div><div class="en" lang="ko">꼭꼭: 숨은 두부</div></div>
-          </div>
-          <p class="desc">A hide-and-seek game where tofu hides under camouflage paint. Playable in 10 languages.</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.okkorean" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">📖</div>
-            <div><div class="name">Daebak</div><div class="en" lang="ko">대박일기</div></div>
-          </div>
-          <p class="desc">A diary for people learning Korean. Guidance in 19 languages, with AI polishing your sentences.</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.kkeudeok" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">📘</div>
-            <div><div class="name">Kkeudeok Dictionary</div><div class="en" lang="ko">끄덕사전</div></div>
-          </div>
-          <p class="desc">Ever just nodded along in a meeting? 289 IT workplace terms you can look up with no internet.</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.kfortune" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">🔮</div>
-            <div><div class="name">Saju Lab</div><div class="en" lang="ko">운세연구소</div></div>
-          </div>
-          <p class="desc">Saju (Korean four-pillars) readings, face reading, compatibility and today's fortune in one place.</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.safescan" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">🛡️</div>
-            <div><div class="name">SafeScan</div><div class="en" lang="ko">세이프스캔</div></div>
-          </div>
-          <p class="desc">Checks a QR code or link for phishing before you open it — against the unsafe-site list Google maintains in real time, plus lookalike-domain detection on the device. Reads only, never opens on its own, and says "unverified" instead of guessing "safe".</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.kids_science_lab" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">🔬</div>
-            <div><div class="name">My Home Lab</div><div class="en" lang="ko">우리집실험실</div></div>
-          </div>
-          <p class="desc">30 step-by-step science experiments kids can do at home. A guardian confirms every risky step, and it all works offline.</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.pdfeditor" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">📄</div>
-            <div><div class="name">All-in-One PDF Editor</div><div class="en" lang="ko">만능 PDF 편집기</div></div>
-          </div>
-          <p class="desc">Fill in, sign, stamp, merge and split PDFs. Files are edited on your phone, never uploaded, and the original is never overwritten.</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.malangtofu" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">🍮</div>
-            <div><div class="name">Malang Tofu</div><div class="en" lang="ko">말랑두부 키우기</div></div>
-          </div>
-          <p class="desc">A cozy pet game: feed, water and dress up a squishy tofu and watch it grow. No account, and its progress stays on your phone.</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.neonbowl" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">🎳</div>
-            <div><div class="name">NEON BOWL</div><div class="en" lang="ko">네온볼링</div></div>
-          </div>
-          <p class="desc">Neon 3D bowling with real physics. One-tap Easy mode, a world tour, and online play with friends.</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.realarchery" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">🏹</div>
-            <div><div class="name">REAL ARCHERY</div><div class="en" lang="ko">리얼양궁</div></div>
-          </div>
-          <p class="desc">First-person 3D recurve archery. Read the wind, take aim, and play AI matches or 1:1 online duels with friends.</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.blockbattle" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">🧱</div>
-            <div><div class="name">Block Battle</div><div class="en" lang="ko">블럭배틀</div></div>
-          </div>
-          <p class="desc">Smash block-built villages with hammers, axes and bombs in first person. 28 arcade levels.</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-
-        <a class="card reveal" href="https://play.google.com/store/apps/details?id=com.almightyhg.wishclub" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">💌</div>
-            <div><div class="name">Wish Club</div><div class="en" lang="ko">소원을 말해봐</div></div>
-          </div>
-          <p class="desc">Couple coupons for two: collect stamps on each other's cards and send sweet wishes. Linked by a one-time invite code. For ages 19+.</p>
-          <div class="foot"><span class="chip chip-store">Google Play ↗</span></div>
-        </a>
-      </div>
-
-      <div class="group-label">On the web</div>
-      <div class="grid">
-        <a class="card reveal" href="https://mysowontree.com/" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">🎄</div>
-            <div><div class="name">Wish Tree Plaza</div><div class="en" lang="ko">소원트리</div></div>
-          </div>
-          <p class="desc">A 3D Christmas plaza that opens right in your browser. Hang a wish on the giant tree, light up the sky with word fireworks and count down to Christmas with everyone online. No sign-up needed.</p>
-          <div class="foot"><span class="chip chip-store">Open in browser ↗</span></div>
-        </a>
-
-        <a class="card reveal" href="https://kids.mysowontree.com/" target="_blank" rel="noopener">
-          <div class="top">
-            <div class="ico" aria-hidden="true">🧸</div>
-            <div><div class="name">Wish Tree Kids</div><div class="en" lang="ko">소원트리 키즈</div></div>
-          </div>
-          <p class="desc">A gentle 3D playground for young children. Walk around a snowy field and learn numbers, the ABCs and Hangul with friendly characters. No sign-up and no ads.</p>
-          <div class="foot"><span class="chip chip-store">Open in browser ↗</span></div>
-        </a>
-      </div>
-
-      <div class="group-label">In development</div>
-      <div class="grid">
-        <div class="card reveal">
-          <div class="top">
-            <div class="ico" aria-hidden="true">🍚</div>
-            <div><div class="name">Kkoma Bapsang</div><div class="en" lang="ko">꼬마밥상</div></div>
-          </div>
-          <p class="desc">Pick a main, soup and side dishes from the ingredients you already have. Korean meal ideas for the family table.</p>
-          <div class="foot"><span class="chip chip-soon">Release ready</span></div>
-        </div>
-
-        <div class="card reveal">
-          <div class="top">
-            <div class="ico" aria-hidden="true">🧾</div>
-            <div><div class="name">Day Receipt</div><div class="en" lang="ko">하루영수증</div></div>
-          </div>
-          <p class="desc">A journaling app that prints your day's feelings, choices and spending as a single receipt.</p>
-          <div class="foot"><span class="chip chip-soon">In development</span></div>
-        </div>
-
-        <div class="card reveal">
-          <div class="top">
-            <div class="ico" aria-hidden="true">🧊</div>
-            <div><div class="name">Anger Lab</div><div class="en" lang="ko">욱하지마</div></div>
-          </div>
-          <p class="desc">Gets you through the 90 seconds when anger flares, then helps you look back once it has passed.</p>
-          <div class="foot"><span class="chip chip-soon">In development</span></div>
-        </div>
-
-        <div class="card reveal">
-          <div class="top">
-            <div class="ico" aria-hidden="true">🫧</div>
-            <div><div class="name">Ppajak</div><div class="en" lang="ko">빠작</div></div>
-          </div>
-          <p class="desc">A tactile ASMR toy to squish and crush. Sound and vibration meet at your fingertips.</p>
-          <div class="foot"><span class="chip chip-soon">In development</span></div>
-        </div>
-
-        <div class="card reveal">
-          <div class="top">
-            <div class="ico" aria-hidden="true">👶</div>
-            <div><div class="name">WhyCry</div><div class="en" lang="ko">응애응애</div></div>
-          </div>
-          <p class="desc">Analyses your baby's cry on the device to guess what they need right now.</p>
-          <div class="foot"><span class="chip chip-soon">In development</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How we build -->
-  <section class="block" id="how">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>How we build</h2>
-        <span class="note">Rules the whole studio follows — not decided app by app</span>
-      </div>
-      <div class="rules">
-        <div class="rule reveal">
-          <h3><em>01</em> On the device, no servers</h3>
-          <p>Word recognition, cry analysis and sleep labelling all happen on the phone. Data that never leaves can't leak.</p>
-        </div>
-        <div class="rule reveal">
-          <h3><em>02</em> Personal data kept to a minimum</h3>
-          <p>Your records stay on the device and are excluded from cloud auto-backup. No account needed — just open the app.</p>
-        </div>
-        <div class="rule reveal">
-          <h3><em>03</em> Free with ads, no purchases</h3>
-          <p>No in-app purchases. Every feature stays open; only the parts that cost us money are extended by watching an ad.</p>
-        </div>
-        <div class="rule reveal">
-          <h3><em>04</em> Real devices before release</h3>
-          <p>Every release build is installed on a real phone and checked before it is sent to the store.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section class="block" id="contact">
-    <div class="wrap">
-      <div class="contact reveal">
-        <h2>Contact</h2>
-        <p>Bug reports, suggestions and collaboration proposals are all welcome by email. We usually reply within a few days.</p>
-        <div class="rows">
-          <div><span class="k">Studio</span><span>SmartDaisso (<span lang="ko">스마트다있소</span>)</span></div>
-          <div><span class="k">Email</span><span><a href="mailto:smartdaitso@gmail.com">smartdaitso@gmail.com</a></span></div>
-          <div><span class="k">Field</span><span>Android · Flutter mobile app planning, development and operations</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="links">
-      <span>Privacy Policy</span>
-      <a href="https://almightyhg-cp.github.io/wakeup/">Wake Mission</a>
-      <a href="https://almightyhg-cp.github.io/scan_voca/">Scan Voca</a>
-      <a href="https://almightyhg-cp.github.io/sleepwave/">Sleep Note</a>
-      <a href="https://almightyhg-cp.github.io/okEnglish/">Mistakes Welcome</a>
-      <a href="https://almightyhg-cp.github.io/findtofu/">Find the Tofu</a>
-      <a href="/daebak/">Daebak</a>
-      <a href="/kkeudeok/">Kkeudeok Dictionary</a>
-      <a href="/kfortune/">Saju Lab</a>
-      <a href="/safescan/">SafeScan</a>
-      <a href="/kids_science_lab/">My Home Lab</a>
-      <a href="/pdfeditor/">All-in-One PDF Editor</a>
-      <a href="/malangtofu/">Malang Tofu</a>
-      <a href="/neonbowl/">NEON BOWL</a>
-      <a href="/realarchery/">REAL ARCHERY</a>
-      <a href="/blockbattle/">Block Battle</a>
-      <a href="/wishclub/">Wish Club</a>
-      <a href="https://mysowontree.com/privacy.html">Wish Tree Plaza</a>
-      <a href="https://kids.mysowontree.com/privacy.html">Wish Tree Kids</a>
-      <a href="/ko.html" lang="ko">한국어 페이지</a>
-    </div>
-    <div class="copy">© 2026 SmartDaisso (<span lang="ko">스마트다있소</span>). All rights reserved.</div>
-  </div>
-</footer>
-
-<script>
-  // Scroll reveal — if IntersectionObserver is missing or reduced motion is on, just show everything.
-  (function () {
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var els = document.querySelectorAll('.reveal');
-    if (reduce || !('IntersectionObserver' in window)) {
-      for (var i = 0; i < els.length; i++) els[i].classList.add('in');
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach(function (el) { io.observe(el); });
-  })();
-</script>
-</body>
-</html>
+<section class="hero" aria-label="Featured apps and games"><div class="wrap hero-layout"><div class="slides">
+<article class="slide slide-0" data-slide="0"><img class="feature-art" src="/assets/home/wake-hero-v2.webp" alt="Wake Mission graphic" width="700" height="1000" fetchpriority="high" decoding="async"><span class="feature-shade" aria-hidden="true"></span><div class="feature-content"><div class="eyebrow"><img class="hero-icon" src="/assets/home/wake-icon.webp" alt="Wake Mission icon" width="700" height="1000" fetchpriority="high" decoding="async"><span>FEATURED APP</span></div><h1><a href="/apps/wake_up/" target="_blank" rel="noopener noreferrer">Wake Mission</a></h1><p>Clear a mini-game to turn off your alarm.</p><div class="hero-links"><a class="primary" href="https://play.google.com/store/apps/details?id=com.almightyhg.wake_up" target="_blank" rel="noopener noreferrer">View on Google Play</a></div></div></article>
+<article class="slide slide-1" data-slide="1"><img class="feature-art" src="/assets/home/neon-hero-v2.webp" alt="NEON BOWL graphic" width="700" height="1000" loading="lazy" decoding="async"><span class="feature-shade" aria-hidden="true"></span><div class="feature-content"><div class="eyebrow"><img class="hero-icon" src="/assets/home/neon-icon.webp" alt="NEON BOWL icon" width="700" height="1000" loading="lazy" decoding="async"><span>FEATURED GAME</span></div><h1><a href="/apps/neonbowl/" target="_blank" rel="noopener noreferrer">NEON BOWL</a></h1><p>Find your strike on a neon-lit lane.</p><div class="hero-links"><a class="primary" href="https://play.google.com/store/apps/details?id=com.almightyhg.neonbowl" target="_blank" rel="noopener noreferrer">View on Google Play</a></div></div></article>
+<article class="slide slide-2" data-slide="2"><img class="feature-art" src="/assets/home/block-graphic.webp" alt="Block Battle graphic" width="700" height="1000" loading="lazy" decoding="async"><span class="feature-shade" aria-hidden="true"></span><div class="feature-content"><div class="eyebrow"><img class="hero-icon" src="/assets/home/block-icon.webp" alt="Block Battle icon" width="700" height="1000" loading="lazy" decoding="async"><span>FEATURED GAME</span></div><h1><a href="/apps/blockbattle/" target="_blank" rel="noopener noreferrer">Block Battle</a></h1><p>Break through a world built from blocks.</p><div class="hero-links"><a class="primary" href="https://play.google.com/store/apps/details?id=com.almightyhg.blockbattle" target="_blank" rel="noopener noreferrer">View on Google Play</a></div></div></article>
+<article class="slide slide-3" data-slide="3"><img class="feature-art" src="/assets/home/archery-graphic.webp" alt="REAL ARCHERY graphic" width="700" height="1000" loading="lazy" decoding="async"><span class="feature-shade" aria-hidden="true"></span><div class="feature-content"><div class="eyebrow"><img class="hero-icon" src="/assets/home/archery-icon.webp" alt="REAL ARCHERY icon" width="700" height="1000" loading="lazy" decoding="async"><span>FEATURED GAME</span></div><h1><a href="/apps/realarchery/" target="_blank" rel="noopener noreferrer">REAL ARCHERY</a></h1><p>Take aim and let your arrow fly.</p><div class="hero-links"><a class="primary" href="https://play.google.com/store/apps/details?id=com.almightyhg.realarchery" target="_blank" rel="noopener noreferrer">View on Google Play</a></div></div></article>
+</div><div class="carousel-side"><div class="carousel-viewport"><div class="carousel-track">
+<button type="button" class="preview-card card-1" data-select="1" aria-label="NEON BOWL"><img class="preview-image" src="/assets/home/neon-hero-v2.webp" alt="NEON BOWL" width="700" height="1000" fetchpriority="high" decoding="async"><span class="preview-gradient"></span><span class="preview-copy"><strong>NEON BOWL</strong><small>GAME · SPORTS</small></span></button>
+<button type="button" class="preview-card card-2" data-select="2" aria-label="Block Battle"><img class="preview-image" src="/assets/home/block-graphic.webp" alt="Block Battle" width="700" height="1000" loading="lazy" decoding="async"><span class="preview-gradient"></span><span class="preview-copy"><strong>Block Battle</strong><small>GAME · ACTION</small></span></button>
+<button type="button" class="preview-card card-3" data-select="3" aria-label="REAL ARCHERY"><img class="preview-image" src="/assets/home/archery-graphic.webp" alt="REAL ARCHERY" width="700" height="1000" loading="lazy" decoding="async"><span class="preview-gradient"></span><span class="preview-copy"><strong>REAL ARCHERY</strong><small>GAME · SPORTS</small></span></button>
+<button type="button" class="preview-card card-0" data-select="0" aria-label="Wake Mission"><img class="preview-image" src="/assets/home/wake-hero-v2.webp" alt="Wake Mission" width="700" height="1000" loading="lazy" decoding="async"><span class="preview-gradient"></span><span class="preview-copy"><strong>Wake Mission</strong><small>LIFE · ALARM</small></span></button>
+</div></div><div class="carousel-controls"><button type="button" class="circle prev" aria-label="Previous feature">‹</button><button type="button" class="circle next" aria-label="Next feature">›</button><button type="button" class="circle toggle" aria-label="Pause autoplay" aria-pressed="false">Ⅱ</button><div class="progress" aria-hidden="true"><span></span></div><span class="count">01 / 04</span></div></div></div></section>
+<section class="section apps" id="apps"><div class="wrap"><div class="section-head"><div><p class="kicker">EVERYDAY, A LITTLE BETTER</p><h2>Explore our apps</h2></div><div class="filters" role="group" aria-label="App categories">
+<button type="button" data-filter="all" aria-pressed="true">All</button>
+<button type="button" data-filter="life" aria-pressed="false">Life</button>
+<button type="button" data-filter="learn" aria-pressed="false">Learn</button>
+<button type="button" data-filter="game" aria-pressed="false">Games</button>
+</div></div><div class="app-grid">
+<a class="app-card spotlight spot-0" data-category="learn" href="https://play.google.com/store/apps/details?id=com.almightyhg.scan_voca" target="_blank" rel="noopener"><div class="app-info"><img class="app-icon" src="/assets/home/scan-icon.webp" alt="Scan Voca" width="700" height="1000" loading="lazy" decoding="async"><div><h3>Scan Voca</h3><p>A vocabulary book made with your camera</p></div></div><span class="row-chevron" aria-hidden="true">›</span></a>
+<a class="app-card spotlight spot-1" data-category="life" href="https://play.google.com/store/apps/details?id=com.almightyhg.sleepwave" target="_blank" rel="noopener"><div class="app-info"><img class="app-icon" src="/assets/home/sleep-icon.webp" alt="Sleep Note" width="700" height="1000" loading="lazy" decoding="async"><div><h3>Sleep Note</h3><p>Sleep sounds and sleep records</p></div></div><img class="app-shot" src="/assets/home/sleep.webp" alt="Sleep Note app screen" width="700" height="1000" loading="lazy" decoding="async"><span class="row-chevron" aria-hidden="true">›</span></a>
+<a class="app-card spotlight spot-2" data-category="learn" href="https://play.google.com/store/apps/details?id=com.almightyhg.okenglish" target="_blank" rel="noopener"><div class="app-info"><img class="app-icon" src="/assets/home/english-icon.webp" alt="Mistakes Welcome" width="700" height="1000" loading="lazy" decoding="async"><div><h3>Mistakes Welcome</h3><p>An English diary, one line a day</p></div></div><img class="app-shot" src="/assets/home/english.webp" alt="Mistakes Welcome app screen" width="700" height="1000" loading="lazy" decoding="async"><span class="row-chevron" aria-hidden="true">›</span></a>
+<a class="app-card " data-category="life" href="https://play.google.com/store/apps/details?id=com.almightyhg.wake_up" target="_blank" rel="noopener"><div class="app-info"><img class="app-icon" src="/assets/home/wake-icon.webp" alt="Wake Mission" width="700" height="1000" loading="lazy" decoding="async"><div><h3>Wake Mission</h3><p>An alarm that only stops once you clear a mini-game mission. No more switching it off and drifting back to sleep.</p></div></div><span class="row-chevron" aria-hidden="true">›</span></a>
+<a class="app-card " data-category="game" href="https://play.google.com/store/apps/details?id=com.almightyhg.findtofu" target="_blank" rel="noopener"><div class="app-info"><img class="app-icon" src="/assets/home/findtofu-icon.webp" alt="Find the Tofu" width="700" height="1000" loading="lazy" decoding="async"><div><h3>Find the Tofu</h3><p>A hide-and-seek game where tofu hides under camouflage paint. Playable in 10 languages.</p></div></div><span class="row-chevron" aria-hidden="true">›</span></a>
+<a class="app-card " data-category="learn" href="https://play.google.com/store/apps/details?id=com.almightyhg.okkorean" target="_blank" rel="noopener"><div class="app-info"><img class="app-icon" src="/assets/home/okkorean-icon.webp" alt="Daebak" width="700" height="1000" loading="lazy" decoding="async"><div><h3>Daebak</h3><p>A diary for people learning Korean. Guidance in 19 languages, with AI polishing your sentences.</p></div></div><span class="row-chevron" aria-hidden="true">›</span></a>
+<a class="app-card " data-category="learn" href="https://play.google.com/store/apps/details?id=com.almightyhg.kkeudeok" target="_blank" rel="noopener"><div class="app-info"><img class="app-icon" src="/assets/home/kkeudeok-icon.webp" alt="Kkeudeok Dictionary" width="700" height="1000" loading="lazy" decoding="async"><div><h3>Kkeudeok Dictionary</h3><p>Ever just nodded along in a meeting? 289 IT workplace terms you can look up with no internet.</p></div></div><span class="row-chevron" aria-hidden="true">›</span></a>
+<a class="app-card " data-category="life" href="https://play.google.com/store/apps/details?id=com.almightyhg.kfortune" target="_blank" rel="noopener"><div class="app-info"><img class="app-icon" src="/assets/home/kfortune-icon.webp" alt="Saju Lab" width="700" height="1000" loading="lazy" decoding="async"><div><h3>Saju Lab</h3><p>Saju (Korean four-pillars) readings, face reading, compatibility and today&#x27;s fortune in one place.</p></div></div><span class="row-chevron" aria-hidden="true">›</span></a>
+<a class="app-card " data-category="life" href="https://play.google.com/store/apps/details?id=com.almightyhg.safescan" target="_blank" rel="noopener"><div class="app-info"><img class="app-icon" src="/assets/home/safescan-icon.webp" alt="SafeScan" width="700" height="1000" loading="lazy" decoding="async"><div><h3>SafeScan</h3><p>Checks a QR code or link for phishing before you open it — against the unsafe-site list Google maintains in real time, plus lookalike-domain detection on the device. Reads only, never opens on its own, and says &quot;unverified&quot; instead of guessing &quot;safe&quot;.</p></div></div><span class="row-chevron" aria-hidden="true">›</span></a>
+<a class="app-card " data-category="learn" href="https://play.google.com/store/apps/details?id=com.almightyhg.kids_science_lab" target="_blank" rel="noopener"><div class="app-info"><img class="app-icon" src="/assets/home/kids_science_lab-icon.webp" alt="My Home Lab" width="700" height="1000" loading="lazy" decoding="async"><div><h3>My Home Lab</h3><p>30 step-by-step science experiments kids can do at home. A guardian confirms every risky step, and it all works offline.</p></div></div><span class="row-chevron" aria-hidden="true">›</span></a>
+<a class="app-card " data-category="life" href="https://play.google.com/store/apps/details?id=com.almightyhg.pdfeditor" target="_blank" rel="noopener"><div class="app-info"><img class="app-icon" src="/assets/home/pdfeditor-icon.webp" alt="All-in-One PDF Editor" width="700" height="1000" loading="lazy" decoding="async"><div><h3>All-in-One PDF Editor</h3><p>Fill in, sign, stamp, merge and split PDFs. Files are edited on your phone, never uploaded, and the original is never overwritten.</p></div></div><span class="row-chevron" aria-hidden="true">›</span></a>
+<a class="app-card " data-category="game" href="https://play.google.com/store/apps/details?id=com.almightyhg.malangtofu" target="_blank" rel="noopener"><div class="app-info"><span class="app-icon monogram" aria-hidden="true">M</span><div><h3>Malang Tofu</h3><p>A cozy pet game: feed, water and dress up a squishy tofu and watch it grow. No account, and its progress stays on your phone.</p></div></div><span class="row-chevron" aria-hidden="true">›</span></a>
+<a class="app-card " data-category="game" href="https://play.google.com/store/apps/details?id=com.almightyhg.neonbowl" target="_blank" rel="noopener"><div class="app-info"><img class="app-icon" src="/assets/home/neon-icon.webp" alt="NEON BOWL" width="700" height="1000" loading="lazy" decoding="async"><div><h3>NEON BOWL</h3><p>Neon 3D bowling with real physics. One-tap Easy mode, a world tour, and online play with friends.</p></div></div><span class="row-chevron" aria-hidden="true">›</span></a>
+<a class="app-card " data-category="game" href="https://play.google.com/store/apps/details?id=com.almightyhg.realarchery" target="_blank" rel="noopener"><div class="app-info"><img class="app-icon" src="/assets/home/archery-icon.webp" alt="REAL ARCHERY" width="700" height="1000" loading="lazy" decoding="async"><div><h3>REAL ARCHERY</h3><p>First-person 3D recurve archery. Read the wind, take aim, and play AI matches or 1:1 online duels with friends.</p></div></div><span class="row-chevron" aria-hidden="true">›</span></a>
+<a class="app-card " data-category="game" href="https://play.google.com/store/apps/details?id=com.almightyhg.blockbattle" target="_blank" rel="noopener"><div class="app-info"><img class="app-icon" src="/assets/home/block-icon.webp" alt="Block Battle" width="700" height="1000" loading="lazy" decoding="async"><div><h3>Block Battle</h3><p>Smash block-built villages with hammers, axes and bombs in first person. 28 arcade levels.</p></div></div><span class="row-chevron" aria-hidden="true">›</span></a>
+<a class="app-card " data-category="life" href="https://play.google.com/store/apps/details?id=com.almightyhg.wishclub" target="_blank" rel="noopener"><div class="app-info"><img class="app-icon" src="/assets/home/wishclub-icon.webp" alt="Wish Club" width="700" height="1000" loading="lazy" decoding="async"><div><h3>Wish Club</h3><p>Couple coupons for two: collect stamps on each other&#x27;s cards and send sweet wishes. Linked by a one-time invite code. For ages 19+.</p></div></div><span class="row-chevron" aria-hidden="true">›</span></a>
+</div>
+<div class="group-heading"><h3>Web services</h3></div><div class="secondary-grid">
+<a class="secondary-card" href="https://mysowontree.com/" target="_blank" rel="noopener"><span class="secondary-mark" aria-hidden="true">W</span><div><h4>Wish Tree Plaza</h4><p>A 3D Christmas plaza that opens right in your browser. Hang a wish on the giant tree, light up the sky with word fireworks and count down to Christmas with everyone online. No sign-up needed.</p></div></a>
+<a class="secondary-card" href="https://kids.mysowontree.com/" target="_blank" rel="noopener"><span class="secondary-mark" aria-hidden="true">W</span><div><h4>Wish Tree Kids</h4><p>A gentle 3D playground for young children. Walk around a snowy field and learn numbers, the ABCs and Hangul with friendly characters. No sign-up and no ads.</p></div></a>
+</div>
+<div class="group-heading"><h3>Coming soon</h3></div><div class="secondary-grid">
+<article class="secondary-card"><span class="secondary-mark" aria-hidden="true">K</span><div><h4>Kkoma Bapsang</h4><p>Pick a main, soup and side dishes from the ingredients you already have. Korean meal ideas for the family table.</p><span class="status">Release ready</span></div></article>
+<article class="secondary-card"><span class="secondary-mark" aria-hidden="true">D</span><div><h4>Day Receipt</h4><p>A journaling app that prints your day&#x27;s feelings, choices and spending as a single receipt.</p><span class="status">In development</span></div></article>
+<article class="secondary-card"><span class="secondary-mark" aria-hidden="true">A</span><div><h4>Anger Lab</h4><p>Gets you through the 90 seconds when anger flares, then helps you look back once it has passed.</p><span class="status">In development</span></div></article>
+<article class="secondary-card"><span class="secondary-mark" aria-hidden="true">P</span><div><h4>Ppajak</h4><p>A tactile ASMR toy to squish and crush. Sound and vibration meet at your fingertips.</p><span class="status">In development</span></div></article>
+<article class="secondary-card"><span class="secondary-mark" aria-hidden="true">W</span><div><h4>WhyCry</h4><p>Analyses your baby&#x27;s cry on the device to guess what they need right now.</p><span class="status">In development</span></div></article>
+</div>
+</div></section><section class="section studio" id="how"><div class="wrap studio-grid"><div><p class="kicker">SMARTDAISSO STUDIO</p><h2>Small moments, made better.</h2></div><div><p>SmartDaisso designs apps and games for everyday life, from useful little tools to playful new worlds.</p><div id="contact" class="contact"><span>Contact</span><a href="mailto:smartdaitso@gmail.com" target="_blank" rel="noopener noreferrer">smartdaitso@gmail.com</a></div></div></div></section></main><footer><div class="wrap"><p class="footer-title">Privacy policies</p><div class="policy-links">
+<a href="https://almightyhg-cp.github.io/wakeup/" target="_blank" rel="noopener noreferrer">Wake Mission</a>
+<a href="https://almightyhg-cp.github.io/scan_voca/" target="_blank" rel="noopener noreferrer">Scan Voca</a>
+<a href="https://almightyhg-cp.github.io/sleepwave/" target="_blank" rel="noopener noreferrer">Sleep Note</a>
+<a href="https://almightyhg-cp.github.io/okEnglish/" target="_blank" rel="noopener noreferrer">Mistakes Welcome</a>
+<a href="https://almightyhg-cp.github.io/findtofu/" target="_blank" rel="noopener noreferrer">Find the Tofu</a>
+<a href="/daebak/" target="_blank" rel="noopener noreferrer">Daebak</a>
+<a href="/kkeudeok/" target="_blank" rel="noopener noreferrer">Kkeudeok Dictionary</a>
+<a href="/kfortune/" target="_blank" rel="noopener noreferrer">Saju Lab</a>
+<a href="/safescan/" target="_blank" rel="noopener noreferrer">SafeScan</a>
+<a href="/kids_science_lab/" target="_blank" rel="noopener noreferrer">My Home Lab</a>
+<a href="/pdfeditor/" target="_blank" rel="noopener noreferrer">All-in-One PDF Editor</a>
+<a href="/malangtofu/" target="_blank" rel="noopener noreferrer">Malang Tofu</a>
+<a href="/neonbowl/" target="_blank" rel="noopener noreferrer">NEON BOWL</a>
+<a href="/realarchery/" target="_blank" rel="noopener noreferrer">REAL ARCHERY</a>
+<a href="/blockbattle/" target="_blank" rel="noopener noreferrer">Block Battle</a>
+<a href="/wishclub/" target="_blank" rel="noopener noreferrer">Wish Club</a>
+<a href="https://mysowontree.com/privacy.html" target="_blank" rel="noopener noreferrer">Wish Tree Plaza</a>
+<a href="https://kids.mysowontree.com/privacy.html" target="_blank" rel="noopener noreferrer">Wish Tree Kids</a>
+<a href="/ko.html" target="_blank" rel="noopener noreferrer">한국어 페이지</a>
+</div><p class="copyright">© 2026 SmartDaisso</p></div></footer></body></html>
