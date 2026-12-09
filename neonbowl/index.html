@@ -13,11 +13,11 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8p
 </head>
 <body>
 <h1>NEON BOWL Privacy Policy</h1>
-<p class="small">Effective: 2026-12-07 · <a href="ko.html">한국어</a></p>
+<p class="small">Effective: 2026-12-09 · <a href="ko.html">한국어</a></p>
 
 <p>NEON BOWL ("the app", package com.almightyhg.neonbowl) works without an account or sign-up.
 Records and settings for solo games, the World Tour and practice are <b>stored only on your device</b>.
-Information is sent to servers only for <b>Play with Friends</b> (online friend match), which you choose to use, and for <b>ads (Google AdMob)</b>.</p>
+Information is sent to servers only for <b>Play with Friends</b> (online friend match) and the <b>monthly leaderboard</b>, which you choose to use, and for <b>ads (Google AdMob)</b>.</p>
 
 <h2>1. Information processed when you use Play with Friends</h2>
 <table>
@@ -30,8 +30,21 @@ Information is sent to servers only for <b>Play with Friends</b> (online friend 
 <p>Your nickname and game data are visible <b>only to members of the same room</b>, who need the 6-character room code to join.
 We do not sell this information or provide it to third parties for advertising or analytics.</p>
 
+<h2>1-1. Monthly leaderboard</h2>
+<p>After you set a nickname, each <b>solo regular 10-frame game (Easy or Pro)</b> you finish is submitted to the monthly leaderboard. The leaderboard is <b>visible to all users of the app</b>. Practice, quick games, friend matches and World Tour games are not submitted.</p>
+<table>
+<tr><th>Published / stored</th><th>Details</th></tr>
+<tr><td>Nickname</td><td>A name you choose (up to 10 characters). Inappropriate words are rejected and hidden when displayed.</td></tr>
+<tr><td>Nationality</td><td>The country you picked in the World Tour (empty if none), used for Global/Local rankings.</td></tr>
+<tr><td>Scores</td><td>This month's average of your last 10 games, best score, number of games, and pins knocked down per throw for those games (for score verification)</td></tr>
+<tr><td>Anonymous user ID and timestamps</td><td>Firebase anonymous sign-in ID, game start and submit times (to prevent tampered scores)</td></tr>
+</table>
+<p>Your name, email, phone number, device location and advertising ID are not sent to the leaderboard. The leaderboard restarts every month (on the 1st, UTC), and records from past seasons are deleted periodically (we aim to keep only the last two months).
+<b>Reporting nicknames:</b> if a user reports a nickname, the reporter's and the reported user's anonymous IDs, the reported nickname and the time are kept for up to 90 days. The reported nickname is hidden immediately on the reporter's screen.
+To have your leaderboard records deleted, email us your nickname at the address below. Uninstalling the app does not remove leaderboard records from the server.</p>
+
 <h2>2. Service providers and international transfer</h2>
-<p>Play with Friends runs on Firebase (Anonymous Authentication and Cloud Firestore) by Google LLC.
+<p>Play with Friends and the monthly leaderboard run on Firebase (Anonymous Authentication and Cloud Firestore) by Google LLC.
 Game data is stored in the Cloud Firestore Seoul region (Republic of Korea). Google may process standard technical
 information such as your IP address outside Korea while providing authentication and the service.
 All transfers are encrypted (HTTPS). See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
