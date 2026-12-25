@@ -93,7 +93,7 @@
       <ul>
         <li><strong>Approximate location</strong> — estimated from your IP address (precise location such as GPS is not used)</li>
         <li><strong>App interactions</strong> — ad-related usage such as ad impressions and taps</li>
-        <li><strong>Diagnostics</strong> — app and SDK performance information</li>
+        <li><strong>Diagnostics</strong> — crash logs, app and SDK performance information</li>
         <li><strong>Device identifiers</strong> — advertising ID and app set ID</li>
       </ul>
       See the <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google partner sites policy</a>. You can reset your advertising ID or opt out of ad personalisation under Settings → Google → Ads on your device.</li>
@@ -114,7 +114,7 @@
   <ul>
     <li>Name, phone number, email, address, date of birth — <strong>there is no input field for any of these.</strong></li>
     <li>Precise location (GPS), contacts, call or SMS logs, list of installed apps — the app does not request permission to read any of these. (Approximate location is handled by the ads SDK from your IP address, see section 4; the developer never receives location data.)</li>
-    <li>No analytics SDK (such as Firebase Analytics) and no crash-reporting SDK is bundled. The app-interaction and diagnostic data in section 4 is handled by the ads SDK and is not sent to the developer.</li>
+    <li>No analytics SDK (such as Firebase Analytics) and no separate crash-reporting SDK is bundled. For what the ads SDK collects on its own (including crash logs), see section 4. The app-interaction and diagnostic data in section 4 is handled by the ads SDK and is not sent to the developer.</li>
     <li>Camera frames or original pictures. When a contact, Wi-Fi or payment QR is read, the app <strong>does not save, connect or pay on your behalf</strong> — it only shows you what the code contains.</li>
   </ul>
 
