@@ -79,9 +79,9 @@
   <h2>4. Advertising</h2>
   <p>This app shows Google AdMob ads.</p>
   <ul>
-    <li>Ads appear only as a <strong>bottom banner on the Home, Experiments and Journal screens</strong> and as <strong>an interstitial on the experiment completion screen</strong>.</li>
+    <li>Ads appear only as a <strong>bottom banner on the Home, Experiments and Journal screens</strong>. (Versions 1.0.8 and earlier may also show an interstitial on the experiment completion screen.)</li>
     <li><strong>There are no ads on the player screen where a child runs an experiment</strong>, and none in the guardian menu.</li>
-    <li>App open ads, exit ads and rewarded ads are not used.</li>
+    <li>Interstitial ads, app open ads, exit ads and rewarded ads are not used.</li>
     <li>In line with the Google Play Families policy, ad requests are tagged for <strong>child treatment</strong> with a <strong>content rating of G</strong>, and <strong>personalised advertising is not used</strong>.</li>
     <li>The Google advertising SDK inside the app <strong>automatically collects the following and sends it to Google</strong> for advertising, analytics and fraud prevention (encrypted in transit). Turning off personalised ads and applying child treatment does not stop this collection.
       <ul>
@@ -91,7 +91,7 @@
         <li><strong>Device identifiers</strong> — advertising ID and app set ID</li>
       </ul>
       See the <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google partner sites policy</a> for details.</li>
-    <li>Users in the European Economic Area and the United Kingdom see an ad consent dialog (a Google-certified CMP) on first launch, and can change that choice at any time under <strong>Settings → Ad privacy settings</strong>.</li>
+    <li>The app does not ask for age, so every user is treated as a minor and no dialog asking for consent to personalised ads is shown. Where a choice about ads is required, it appears under <strong>Settings → Ad privacy settings</strong>. (Versions 1.0.8 and earlier may show a consent dialog on first launch in the European Economic Area and the United Kingdom.)</li>
   </ul>
 
   <h2>5. What is never collected</h2>
@@ -126,6 +126,7 @@
     <tr><td>2026-09-10</td><td>Final app name applied (working title "Kids Science Lab" → My Home Lab / 우리집실험실) · English edition added</td></tr>
     <tr><td>2026-10-19</td><td>Section 4 now lists the four data types the advertising SDK collects automatically (approximate location, app interactions, diagnostics, device identifiers) · section 5 "location is never collected" corrected to "precise location" (matches the Google Play Data safety answers)</td></tr>
     <tr><td>2026-11-02</td><td>Section 3 permission table now lists receive boot completed (re-scheduling observation reminders after a restart), matching the app's actual behaviour. The app itself is unchanged</td></tr>
+    <tr><td>2026-12-26</td><td>Section 4: interstitial ads removed; every user is treated as a minor, so no consent dialog is shown (from 1.0.9)</td></tr>
   </table>
 
   <footer>© 2026 SmartDaisso (스마트다있소) · <a href="/">SmartDaisso home</a></footer>
