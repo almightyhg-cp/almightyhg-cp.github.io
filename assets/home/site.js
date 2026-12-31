@@ -9,6 +9,15 @@
     nav.addEventListener('click', event => { if (event.target.closest('a')) close(); });
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { close(); menu.focus(); } });
   }
+  // Store links say where the visit came from (?from=instagram etc., otherwise the homepage). Nothing is stored or sent elsewhere.
+  const given = new URLSearchParams(location.search).get('from') || '';
+  const from = /^[a-z]{2,20}$/.test(given) ? given : '';
+  document.querySelectorAll('a[href^="https://play.google.com/store/apps/details?id="]').forEach(link => {
+    link.href += '&referrer=' + encodeURIComponent(`utm_source=${from || 'homepage'}&utm_medium=homepage`);
+  });
+  if (from) document.querySelectorAll('a[href^="/"]').forEach(link => {
+    const url = new URL(link.href); url.searchParams.set('from', from); link.setAttribute('href', url.pathname + url.search + url.hash);
+  });
   const buttons = [...document.querySelectorAll('[data-filter]')];
   const cards = [...document.querySelectorAll('.app-card[data-category]')];
   function filter(value) {
