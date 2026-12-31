@@ -13,7 +13,7 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8p
 </head>
 <body>
 <h1>NEON BOWL Privacy Policy</h1>
-<p class="small">Effective: 2026-12-26 · <a href="ko.html">한국어</a></p>
+<p class="small">Effective: 2026-12-31 · <a href="ko.html">한국어</a></p>
 
 <p>NEON BOWL ("the app", package com.almightyhg.neonbowl) works without an account or sign-up.
 Records and settings for solo games, the World Tour and practice are <b>stored only on your device</b>.
@@ -28,7 +28,7 @@ Information is sent to servers only for <b>Play with Friends</b> (online friend 
 <tr><td>Timestamps</td><td>Room created/joined/started/finished times, last activity time</td><td>Handle unresponsive players (forfeit after 90 seconds)</td></tr>
 </table>
 <p>Your nickname and game data are visible <b>only to members of the same room</b>, who need the 6-character room code to join.
-We do not sell this information or provide it to third parties for advertising or analytics.</p>
+We do not sell this information or provide it to third parties for advertising. Your nickname, room code and anonymous user ID are not included in usage analytics; only simple numbers such as score and number of frames may be recorded as described in section 5-2.</p>
 
 <h2>1-1. Monthly leaderboard</h2>
 <p>After you set a nickname, each <b>solo regular 10-frame game (Easy or Pro)</b> you finish is submitted to the monthly leaderboard. The leaderboard is <b>visible to all users of the app</b>. Practice, quick games, friend matches and World Tour games are not submitted.</p>
@@ -78,7 +78,7 @@ You can reset or delete your advertising ID (opt out of personalized ads) in And
 Ad content is limited to the Teen (T) rating.</p>
 
 <h2>5. In-app purchase (Remove Ads) and analytics</h2>
-<p>The game offers one optional one-time in-app purchase, <b>Remove Ads</b>. Payment is handled entirely by Google Play; the app does not receive or store your payment details. The app keeps only a purchased flag on your device. After reinstalling or changing devices, you can restore the purchase through your Google account. Purchase data is not sent to us or Unity. Google processes purchase data under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. Refunds follow Google Play's refund policy, and ads return after a refund. The app has no subscriptions. Usage analytics are described in section 5-2.</p>
+<p>The game offers one optional one-time in-app purchase, <b>Remove Ads</b>. Payment is handled entirely by Google Play; the app does not receive or store your payment details. The app keeps only a purchased flag on your device. After reinstalling or changing devices, you can restore the purchase through your Google account. Your payment method, order number and purchase token are not sent to us or Unity. While usage analytics is on, the product, its price and the result of a purchase attempt may be recorded in Google Firebase Analytics (section 5-2). Google processes purchase data under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. Refunds follow Google Play's refund policy, and ads return after a refund. The app has no subscriptions. Usage analytics are described in section 5-2.</p>
 
 <h2>5-1. Sharing, invite links and ad consent</h2>
 <p><b>Score card sharing.</b> When you tap Share on the result screen, the app creates a score card picture on your device only and opens Android's share sheet. The picture is sent only to the app you choose there, and only when you choose to send it. It contains no nickname.</p>
@@ -87,10 +87,15 @@ Ad content is limited to the Teen (T) rating.</p>
 <p><b>Today's Challenge and streak.</b> The on-device Today's Challenge progress and your streak are stored only on your device. The server-time Daily is described in section 1-2.</p>
 
 <h2>5-2. Analytics (Google Firebase Analytics)</h2>
-<p>The app uses Google Firebase Analytics to see which features are used and where the app fails, so that we can fix problems and improve the game. <b>Collection is off by default and starts only after you finish the consent step (Google User Messaging Platform) and Google's consent result allows it.</b> If you decline or later withdraw consent in the app's ad privacy settings, collection stops. Players who never see the consent step (for example, ad-free purchasers) are not measured.</p>
+<p>From version 0.15.9, the app uses Google Firebase Analytics to collect usage data, so that we can see which features are used and where the app fails, fix problems and improve the game. Earlier versions do not collect usage data. Each time the app starts, collection is off; it is turned on only after your country and consent status have been checked, as described below. If they cannot be confirmed, nothing is collected.</p>
+<ul>
+<li><b>EEA, UK and Switzerland</b>: usage data is collected only if you allow it in Google's consent form (User Messaging Platform). If you do not allow it, nothing is collected. You can change your choice later in Settings &gt; Purchases &gt; Ad privacy settings, and collection then stops.</li>
+<li><b>Other countries</b>: no consent form is shown and usage data collection is on by default. If you do not want it, turn off <b>Send usage data</b> in the app under Settings &gt; About. Collection stops immediately and stays off when you open the app again.</li>
+</ul>
+<p>To check the country, the app uses Google's result together with the device's mobile network country, SIM country and language region. The device values used for this check are not sent to us. Usage data already sent is deleted after the retention period below. If you buy Remove Ads, usage data is no longer collected from the next time you open the app.</p>
 <table>
 <tr><th>Data</th><th>Details</th><th>Recipient</th></tr>
-<tr><td>App interactions</td><td>Anonymous events such as game start/complete/abandon, first game, tutorial, Daily, ad shown/skipped/closed, purchase attempt result (product ID and result only), and settings use, with simple numbers such as score, number of frames and duration</td><td>Google LLC (Firebase Analytics)</td></tr>
+<tr><td>App interactions</td><td>Anonymous events such as game start/complete/abandon, first game, tutorial, Daily, ad shown/skipped/closed, app opens, purchase attempt results and completed purchases (product, price and currency only), and settings use, with simple numbers such as score, number of frames and duration</td><td>Google LLC (Firebase Analytics)</td></tr>
 <tr><td>Diagnostics</td><td>Error codes, app version, device model, OS version, language, approximate region derived from the IP address</td><td>Google LLC</td></tr>
 <tr><td>Identifiers</td><td>An app instance ID created by Firebase, and the Android advertising ID where available</td><td>Google LLC</td></tr>
 </table>
