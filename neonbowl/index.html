@@ -44,15 +44,15 @@ We do not sell this information or provide it to third parties for advertising. 
 To have your leaderboard records deleted, email us your nickname at the address below. Uninstalling the app does not remove leaderboard records from the server.</p>
 
 <h2>1-2. Record Match and server-time Daily</h2>
-<p>Record Match (play a fixed challenge and compete against a recorded score) and the server-time Daily (daily challenges and their reward points, counted by server time) use Firebase Cloud Functions. These features are used only when you open them. The app does not need your name, email, phone number or location for them.</p>
+<p>Record Match, called Record Duel in the app (bowl a full game and compare it, frame by frame, with a game another player really finished), and the server-time Daily (daily challenges and their reward points, counted by server time) use Firebase Cloud Functions. These features are used only when you open them. The app does not need your name, email, phone number or location for them.</p>
 <table>
 <tr><th>Stored on the server</th><th>Details</th><th>Retention</th></tr>
 <tr><td>Anonymous user ID</td><td>The random Firebase anonymous sign-in ID</td><td>Kept with the records below</td></tr>
-<tr><td>Nickname and country code</td><td>The nickname you set and the country you picked (empty if none). Shown to other players as your opponent and on the Record Match leaderboard.</td><td>Stored on your player record until you ask for deletion; copies in run and leaderboard records are deleted automatically (see right)</td></tr>
-<tr><td>Record Match results</td><td>Challenge, score, pins knocked down per throw, number of throws, duration, start/submit times, whether a ticket was used</td><td>Run and match records: <b>30 days</b>. Leaderboard entry: <b>60 days</b>.</td></tr>
+<tr><td>Nickname and country code</td><td>An automatically generated nickname and the country you picked (empty if none). Shown to other players as their opponent and on the Record Match leaderboard.</td><td>Stored on your player record until you ask for deletion; copies in run and leaderboard records are deleted automatically (see right)</td></tr>
+<tr><td>Record Match results</td><td>Game length (10 or 3 frames), control mode, score, pins knocked down per throw, the opponent game you played against, duration, start/submit times, whether a ticket was used. A finished game may be offered to other players as an opponent.</td><td>Run and match records: <b>30 days</b>. Leaderboard entry: <b>60 days</b>.</td></tr>
 <tr><td>Tickets and daily progress</td><td>Daily free/bonus ticket counts, rewarded-ad ticket records, Daily claims and reward points, weekly progress, request counters for abuse prevention</td><td>Ticket and request records: 30 days (counters 3 days). Daily reward records: <b>90 days</b>. A small summary on your player record (ticket state, weekly progress) is kept until you ask for deletion.</td></tr>
 </table>
-<p>Records marked with an expiry are removed automatically by Cloud Firestore's time-to-live (TTL) feature; deletion typically happens within about a day after the expiry time, and sometimes later. We do not sell this information or use it for advertising or profiling. Other players can see only the nickname, country and score.
+<p>Records marked with an expiry are removed automatically by Cloud Firestore's time-to-live (TTL) feature; deletion typically happens within about a day after the expiry time, and sometimes later. We do not sell this information or use it for advertising or profiling. Other players can see only the nickname, country and score and, when your game is offered as an opponent in Record Match, that game's frame-by-frame score sheet (pins per throw) and the day it was played.
 To have your records deleted earlier, email us your nickname at the address below.</p>
 
 <h2>2. Service providers and international transfer</h2>
